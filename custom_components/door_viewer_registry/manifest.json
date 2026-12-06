@@ -2,13 +2,16 @@
   "domain": "door_viewer_registry",
   "name": "Door Viewer Registry",
   "version": "0.1.3",
-  "documentation": "https://www.home-assistant.io/integrations/image/",
+  "documentation": "https://github.com/szarlih/ha-door-viewer-registry",
   "dependencies": [
     "image",
     "http",
     "frontend"
   ],
-  "codeowners": [],
+  "codeowners": [
+    "@szarlih"
+  ],
   "iot_class": "local_push",
-  "config_flow": true
+  "config_flow": true,
+  "issue_tracker": "https://github.com/szarlih/ha-door-viewer-registry/issues"
 }

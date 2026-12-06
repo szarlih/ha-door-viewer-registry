@@ -1,0 +1,56 @@
+name: CI
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Python, JavaScript and manifest checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate Python syntax
+        run: python -m compileall -q custom_components
+      - name: Validate JavaScript syntax
+        run: find custom_components -name '*.js' -print0 | xargs -0 -r -n1 node --check
+      - name: Validate manifest and JSON files
+        run: |
+          python - <<'PY'
+          import json, pathlib, re
+          root = pathlib.Path('custom_components/door_viewer_registry')
+          for p in root.rglob('*.json'):
+              json.loads(p.read_text(encoding='utf-8'))
+          m = json.loads((root / 'manifest.json').read_text())
+          assert m['domain'] == root.name
+          assert re.fullmatch(r'\d+\.\d+\.\d+', m['version'])
+          for key in ('name', 'documentation', 'issue_tracker', 'codeowners', 'iot_class'):
+              assert m.get(key), key
+          assert json.loads(pathlib.Path('hacs.json').read_text())['name']
+          assert '?v=' + m['version'] in (root / '__init__.py').read_text()
+          PY
+  hacs:
+    name: HACS validation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: hacs/action@main
+        with:
+          category: integration
+          comment: 'false'
