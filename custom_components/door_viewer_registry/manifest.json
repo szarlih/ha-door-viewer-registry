@@ -1,0 +1,14 @@
+{
+  "domain": "door_viewer_registry",
+  "name": "Door Viewer Registry",
+  "version": "0.1.2",
+  "documentation": "https://www.home-assistant.io/integrations/image/",
+  "dependencies": [
+    "image",
+    "http",
+    "frontend"
+  ],
+  "codeowners": [],
+  "iot_class": "local_push",
+  "config_flow": true
+}
