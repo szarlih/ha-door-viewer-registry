@@ -1,7 +1,7 @@
 {
   "domain": "door_viewer_registry",
   "name": "Door Viewer Registry",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "documentation": "https://www.home-assistant.io/integrations/image/",
   "dependencies": [
     "image",

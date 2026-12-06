@@ -1,4 +1,4 @@
-# Door Viewer Registry 0.1.2
+# Door Viewer Registry 0.1.3
 
 Local Home Assistant event image archive. No live stream, external service, or extra Python package is required.
 
@@ -15,7 +15,14 @@ Local Home Assistant event image archive. No live stream, external service, or e
 type: custom:door-viewer-registry-card
 ```
 
-The card follows the HA language (Polish or English). It refreshes on WebSocket event notifications, groups events by date, filters by alarm type and opens a larger image on click.
+The card follows the HA language (Polish or English). Switch between list and grid views using the card controls. Dates and times use the configured Home Assistant time zone, with browser time zone as fallback. Today and Yesterday labels update at local midnight. Archive size is displayed in MiB with locale-aware formatting. Retention uses whole days where possible. If the card is initially unavailable, restart Home Assistant and hard-refresh or reopen the dashboard. It refreshes on WebSocket event notifications, groups events by date, filters by alarm type and opens a larger image on click.
+
+## Changes in 0.1.3
+
+- Clearer archive statistics and localized retention and size labels.
+- List/grid switch with date grouping, Today and Yesterday labels.
+- Explicit Home Assistant time zone for event display.
+- No database or retention-policy changes.
 
 ## Storage and retention
 
@@ -42,4 +49,4 @@ Remove the old `/local/door-viewer-registry-card.js` dashboard resource before r
 
 ## Publishing
 
-Before uploading, set `documentation`, `issue_tracker` and `codeowners` in `custom_components/door_viewer_registry/manifest.json` to your actual GitHub repository and username. Create a public repository and a release tagged `v0.1.2`. The release source tree must contain `hacs.json` and `custom_components` at its root.
+Before uploading, set `documentation`, `issue_tracker` and `codeowners` in `custom_components/door_viewer_registry/manifest.json` to your actual GitHub repository and username. Create a public repository and a release tagged `v0.1.3`. The release source tree must contain `hacs.json` and `custom_components` at its root.

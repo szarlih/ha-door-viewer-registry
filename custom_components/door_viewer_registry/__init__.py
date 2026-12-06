@@ -120,7 +120,7 @@ async def async_setup_entry(hass,entry):
     if not data.get("frontend_registered"):
         url = "/door_viewer_registry/door-viewer-registry-card.js"
         await hass.http.async_register_static_paths([StaticPathConfig(url, str(Path(__file__).with_name("door-viewer-registry-card.js")), False)])
-        add_extra_js_url(hass, url + "?v=0.1.2")
+        add_extra_js_url(hass, url + "?v=0.1.3")
         data["frontend_registered"] = True
     archive = Archive(hass,entry)
     await hass.async_add_executor_job(archive.init)
