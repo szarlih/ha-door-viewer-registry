@@ -7,7 +7,7 @@ Local Home Assistant event image archive. No live stream, external service, or e
 1. In HACS, open Custom repositories and add this repository as an Integration.
 2. Download Door Viewer Registry and restart Home Assistant.
 3. Open Settings > Devices & services > Add integration > Door Viewer Registry.
-4. Select the event image entity and optionally the alarm type sensor. Set retention to 72 hours.
+4. Select the event image entity and optionally the alarm type sensor. Set retention.
 5. Reload the browser. The card JavaScript is registered automatically by the integration.
 6. Add a manual dashboard card:
 
