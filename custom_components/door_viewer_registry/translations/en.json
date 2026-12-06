@@ -1,0 +1,1 @@
+{"config":{"step":{"user":{"title":"Door Viewer Registry","data":{"image":"Event image","alarm":"Alarm type sensor","retention":"Retention (hours)"}}},"abort":{"already_configured":"Already configured"}}}
