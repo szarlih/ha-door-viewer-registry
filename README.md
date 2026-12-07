@@ -2,7 +2,9 @@
 
 Local Home Assistant event image archive. No live stream, external service, or extra Python package is required.
 
-## Installation
+## Install
+
+[![Open Marketplace repository on My Home Assistant](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=szarlih&repository=ha-door-viewer-registry&category=integration)
 
 1. In HACS, open Custom repositories and add this repository as an Integration.
 2. Download Door Viewer Registry and restart Home Assistant.
